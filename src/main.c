@@ -57,8 +57,8 @@ int main() {
 	 socket1=accept(server_fd, (struct sockaddr *) &client_addr, &client_addr_len);
 	 printf("Client connected\n");
 	 read(socket1,buffer,1024);
-	 if(strcmp(buffer,"PING")==0){
-		send(socket1,"+PONG\r\n",8,0);
+	 if(strcmp(buffer,"*1\r\n$4\r\nPING\r\n")==0){
+		send(socket1,"+PONG\r\n",7,0);
 	 }
 	 close(socket1);
 	 close(server_fd);
