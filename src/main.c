@@ -52,10 +52,15 @@ int main() {
 	
 	 printf("Waiting for a client to connect...\n");
 	 client_addr_len = sizeof(client_addr);
-	
-	 accept(server_fd, (struct sockaddr *) &client_addr, &client_addr_len);
+	 int socket1;
+	 char buffer[1024]={0};
+	 socket1=accept(server_fd, (struct sockaddr *) &client_addr, &client_addr_len);
 	 printf("Client connected\n");
-	
+	 read(socket1,buffer,1024);
+	 if(strcmp(buffer,"PING")==0){
+		send(socket1,"+PONG\r\n",8,0);
+	 }
+	 close(socket1);
 	 close(server_fd);
 
 	return 0;
