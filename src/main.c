@@ -7,6 +7,14 @@
 #include <errno.h>
 #include <unistd.h>
 
+void recieveDataFromClient(int socket1,char* buffer){
+	 read(socket1,buffer,1024);
+	 if(strcmp(buffer,"*1\r\n$4\r\nPING\r\n")==0){
+		send(socket1,"+PONG\r\n",7,0);
+	 }
+	 recieveDataFromClient(socket1,buffer);
+}
+
 int main() {
 	// Disable output buffering
 	setbuf(stdout, NULL);
@@ -56,10 +64,7 @@ int main() {
 	 char buffer[1024]={0};
 	 socket1=accept(server_fd, (struct sockaddr *) &client_addr, &client_addr_len);
 	 printf("Client connected\n");
-	 read(socket1,buffer,1024);
-	 if(strcmp(buffer,"*1\r\n$4\r\nPING\r\n")==0){
-		send(socket1,"+PONG\r\n",7,0);
-	 }
+	 recieveDataFromClient(socket1,buffer);
 	 close(socket1);
 	 close(server_fd);
 
