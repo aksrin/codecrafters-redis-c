@@ -64,6 +64,7 @@ int main() {
 	 char buffer[1024]={0};
 	 socket1=accept(server_fd, (struct sockaddr *) &client_addr, &client_addr_len);
 	 printf("Client connected\n");
+	 recieveDataFromClient(socket1,buffer);
 	 close(socket1);
 	 close(server_fd);
 

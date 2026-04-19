@@ -57,14 +57,15 @@ int main() {
 	 	printf("Listen failed: %s \n", strerror(errno));
 	 	return 1;
 	 }
-	
-	 printf("Waiting for a client to connect...\n");
-	 client_addr_len = sizeof(client_addr);
-	 int socket1;
-	 char buffer[1024]={0};
-	 socket1=accept(server_fd, (struct sockaddr *) &client_addr, &client_addr_len);
-	 printf("Client connected\n");
-	 recieveDataFromClient(socket1,buffer);
+	 while(1){
+		 printf("Waiting for a client to connect...\n");
+		 client_addr_len = sizeof(client_addr);
+	 	int socket1;
+	 	char buffer[1024]={0};
+	 	socket1=accept(server_fd, (struct sockaddr *) &client_addr, &client_addr_len);
+	 	printf("Client connected\n");
+	 	recieveDataFromClient(socket1,buffer);
+	 }
 	 close(socket1);
 	 close(server_fd);
 
