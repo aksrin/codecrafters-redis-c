@@ -6,13 +6,15 @@
 #include <string.h>
 #include <errno.h>
 #include <unistd.h>
+#include <pthread.h>
 
-void recieveDataFromClient(int socket1,char* buffer){
-	 read(socket1,buffer,1024);
+void recieveDataFromClient(int socket1){
+	char buffer[1024]={0}; 
+	read(socket1,buffer,1024);
 	 if(strcmp(buffer,"*1\r\n$4\r\nPING\r\n")==0){
 		send(socket1,"+PONG\r\n",7,0);
 	 }
-	 recieveDataFromClient(socket1,buffer);
+	 recieveDataFromClient(socket1);
 }
 
 int main() {
@@ -57,17 +59,18 @@ int main() {
 	 	printf("Listen failed: %s \n", strerror(errno));
 	 	return 1;
 	 }
+         printf("Waiting for a client to connect...\n");
+         client_addr_len = sizeof(client_addr);
 	 while(1){
-		 printf("Waiting for a client to connect...\n");
-		 client_addr_len = sizeof(client_addr);
-	 	int socket1;
-	 	char buffer[1024]={0};
+	 	int socket1; 
+	 	pthread_t thread1;
 	 	socket1=accept(server_fd, (struct sockaddr *) &client_addr, &client_addr_len);
 	 	printf("Client connected\n");
-	 	recieveDataFromClient(socket1,buffer);
-	 }
-	 close(socket1);
-	 close(server_fd);
+	 	pthread_create(&thread1,NULL,recieveDataFromClient,socket1);
+	 	pthread_detach(thread1);
+	 	close(socket1);
+	}
+	close(server_fd);
 
 	return 0;
 }
