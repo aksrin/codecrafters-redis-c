@@ -18,6 +18,7 @@ void *recieveDataFromClient(void *arg){
 	 }
 	 recieveDataFromClient(socket1);
 	 close(socket1);
+	 return(NULL);
 }
 
 int main() {
@@ -67,7 +68,7 @@ int main() {
 	 while(1){
 	 	int *socket1=malloc(sizeof(int)); 
 	 	pthread_t thread1;
-	 	socket1=accept(server_fd, (struct sockaddr *) &client_addr, &client_addr_len);
+	 	*socket1=accept(server_fd, (struct sockaddr *) &client_addr, &client_addr_len);
 	 	printf("Client connected\n");
 	 	pthread_create(&thread1,NULL,recieveDataFromClient,socket1);
 	 	pthread_detach(thread1);
