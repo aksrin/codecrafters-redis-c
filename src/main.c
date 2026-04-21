@@ -8,19 +8,6 @@
 #include <unistd.h>
 #include <pthread.h>
 
-void *recieveDataFromClient(void *arg){
-	int socket1= *(int *)arg;
-	free(arg);
-	char buffer[1024]={0}; 
-	read(socket1,buffer,1024);
-	 if(strcmp(buffer,"*1\r\n$4\r\nPING\r\n")==0){
-		send(socket1,"+PONG\r\n",7,0);
-	 }
-	 recieveDataFromClient(socket1);
-	 close(socket1);
-	 return(NULL);
-}
-
 int main() {
 	// Disable output buffering
 	setbuf(stdout, NULL);
@@ -65,14 +52,19 @@ int main() {
 	 }
          printf("Waiting for a client to connect...\n");
          client_addr_len = sizeof(client_addr);
+	 int socket1;
+	 socket1=accept(server_fd, (struct sockaddr *) &client_addr, &client_addr_len);
+	 printf("Client connected\n");
+	 char buffer[1024]={0};
 	 while(1){
-	 	int *socket1=malloc(sizeof(int)); 
-	 	pthread_t thread1;
-	 	*socket1=accept(server_fd, (struct sockaddr *) &client_addr, &client_addr_len);
-	 	printf("Client connected\n");
-	 	pthread_create(&thread1,NULL,recieveDataFromClient,socket1);
-	 	pthread_detach(thread1);
+	 	memset(buffer,0,sizeof(buffer));
+		int bytes_read=read(socket1,buffer,1024);
+		if (bytes_read<=0) break;
+		if(strcmp(buffer,"*1\r\n$4\r\nPING\r\n")==0){
+			send(socket1,"+PONG\r\n",7,0);
+		}	
 	}
+	close(socket1);
 	close(server_fd);
 
 	return 0;
