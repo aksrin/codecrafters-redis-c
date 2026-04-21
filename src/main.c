@@ -55,6 +55,7 @@ int main() {
 	 int socket1;
 	 socket1=accept(server_fd, (struct sockaddr *) &client_addr, &client_addr_len);
 	 printf("Client connected\n");
+	 fork();
 	 char buffer[1024]={0};
 	 while(1){
 	 	memset(buffer,0,sizeof(buffer));
