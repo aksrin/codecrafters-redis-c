@@ -53,7 +53,7 @@ int main() {
          printf("Waiting for a client to connect...\n");
          client_addr_len = sizeof(client_addr);
 	 int socket1;
-	 while(1)
+	 while(1){
 	 	socket1=accept(server_fd, (struct sockaddr *) &client_addr, &client_addr_len);
 	 	if (fork()==0){
  			printf("Client connected\n"); 

@@ -68,8 +68,8 @@ int main() {
 			}
 			exit(0);
 		}
+		close(socket1);
 	}
-	close(socket1);
 	close(server_fd);
 
 	return 0;
