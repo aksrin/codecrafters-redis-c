@@ -53,17 +53,21 @@ int main() {
          printf("Waiting for a client to connect...\n");
          client_addr_len = sizeof(client_addr);
 	 int socket1;
-	 socket1=accept(server_fd, (struct sockaddr *) &client_addr, &client_addr_len);
-	 printf("Client connected\n");
-	 fork();
-	 char buffer[1024]={0};
-	 while(1){
-	 	memset(buffer,0,sizeof(buffer));
-		int bytes_read=read(socket1,buffer,1024);
-		if (bytes_read<=0) break;
-		if(strcmp(buffer,"*1\r\n$4\r\nPING\r\n")==0){
-			send(socket1,"+PONG\r\n",7,0);
-		}	
+	 while(1)
+	 	socket1=accept(server_fd, (struct sockaddr *) &client_addr, &client_addr_len);
+	 	if (fork()==0){
+ 			printf("Client connected\n"); 
+			char buffer[1024]={0};
+	 		while(1){
+	 			memset(buffer,0,sizeof(buffer));
+				int bytes_read=read(socket1,buffer,1024);
+				if (bytes_read<=0) break;
+				if(strcmp(buffer,"*1\r\n$4\r\nPING\r\n")==0){
+					send(socket1,"+PONG\r\n",7,0);
+				}	
+			}
+			exit(0);
+		}
 	}
 	close(socket1);
 	close(server_fd);
